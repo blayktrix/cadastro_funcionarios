@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Garantir que todos os textos tenham cores claras em fundo escuro */
+  body {
+    @apply text-gray-100;
+    background-color: #111827;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-bold;
+  }
+
+  p {
+    @apply text-gray-300;
+  }
+
+  /* Forçar inputs a terem fundo escuro e texto claro */
+  input, textarea, select {
+    @apply text-white;
+    background-color: rgba(17, 24, 39, 0.5) !important;
+  }
+
+  input::placeholder, textarea::placeholder {
+    @apply text-gray-500;
+  }
+
+  /* Garantir contraste em todos os elementos */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Estilos customizados para componentes */
+  .text-primary {
+    @apply text-gray-100 !important;
+  }
+  
+  .text-secondary {
+    @apply text-gray-300 !important;
+  }
+
+  /* Animação fade-in para mensagens */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
