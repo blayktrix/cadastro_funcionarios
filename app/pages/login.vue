@@ -20,5 +20,5 @@
 </template>
 
 <script setup lang="ts">
-import LoginForm from '../componentes/LoginForm.vue'
+// Componentes são auto-importados pelo Nuxt
 </script>

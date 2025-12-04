@@ -1,0 +1,88 @@
+<template>
+  <div class="w-full">
+    <!-- Loading State -->
+    <div v-if="loading" class="flex justify-center items-center py-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
+    </div>
+
+    <!-- Error State -->
+    <div v-else-if="error" class="bg-red-500/10 border border-red-500/20 rounded-xl p-6 text-center">
+      <p class="text-red-400">{{ error }}</p>
+      <button 
+        @click="buscarFuncionarios" 
+        class="mt-4 px-6 py-2 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded-lg transition-colors"
+      >
+        Tentar Novamente
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div v-else-if="funcionarios.length === 0" class="bg-secondary-900/50 border border-secondary-800/50 rounded-xl p-12 text-center">
+      <svg class="w-16 h-16 text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      <p class="text-gray-400 text-lg">Nenhum funcionário cadastrado</p>
+    </div>
+
+    <!-- Data Display -->
+    <div v-else>
+      <!-- Table - Desktop -->
+      <div class="hidden md:block bg-secondary-900/50 border border-secondary-800/50 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-secondary-800/50 border-b border-secondary-700">
+              <tr>
+                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Nome</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Cargo</th>
+                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Email</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-secondary-800/50">
+              <tr 
+                v-for="funcionario in funcionarios" 
+                :key="funcionario.id"
+                class="hover:bg-secondary-800/30 transition-colors"
+              >
+                <td class="px-6 py-4 text-white">{{ funcionario.nome }}</td>
+                <td class="px-6 py-4 text-gray-300">{{ funcionario.cargo }}</td>
+                <td class="px-6 py-4 text-gray-400">{{ funcionario.email }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cards - Mobile -->
+      <div class="md:hidden space-y-4">
+        <div 
+          v-for="funcionario in funcionarios" 
+          :key="funcionario.id"
+          class="bg-secondary-900/50 border border-secondary-800/50 rounded-xl p-4 hover:border-primary-500/30 transition-all"
+        >
+          <div class="space-y-3">
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Nome</p>
+              <p class="text-white font-medium">{{ funcionario.nome }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Cargo</p>
+              <p class="text-gray-300">{{ funcionario.cargo }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Email</p>
+              <p class="text-gray-400 text-sm break-all">{{ funcionario.email }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+const { funcionarios, loading, error, buscarFuncionarios } = useFuncionario()
+
+onMounted(() => {
+  buscarFuncionarios()
+})
+</script>

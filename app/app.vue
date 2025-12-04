@@ -13,7 +13,5 @@
 </template>
 
 <script setup lang="ts">
-import Header from './componentes/Header.vue'
-import Footer from './componentes/Footer.vue'
-
+// Componentes são auto-importados pelo Nuxt
 </script>

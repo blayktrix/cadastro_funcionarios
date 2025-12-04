@@ -115,9 +115,7 @@
 </template>
 
 <script setup lang="ts">
-import Input from '../componentes/Input.vue'
-import Botao from '../componentes/Botao.vue'
-import { ref } from 'vue'
+// Componentes são auto-importados pelo Nuxt
 
 const nome = ref('')
 const email = ref('')
