@@ -1,0 +1,39 @@
+/* Toast customization */
+:root {
+  --toastify-color-light: #1f2937;
+  --toastify-color-dark: #1f2937;
+  --toastify-color-info: #3b82f6;
+  --toastify-color-success: #10b981;
+  --toastify-color-warning: #f59e0b;
+  --toastify-color-error: #ef4444;
+  --toastify-color-transparent: rgba(255, 255, 255, 0.7);
+  --toastify-text-color-light: #ffffff;
+  --toastify-text-color-dark: #ffffff;
+}
+
+.Vue-Toastification__toast {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.Vue-Toastification__toast--success {
+  background-color: #10b981 !important;
+}
+
+.Vue-Toastification__toast--error {
+  background-color: #ef4444 !important;
+}
+
+.Vue-Toastification__toast--warning {
+  background-color: #f59e0b !important;
+}
+
+.Vue-Toastification__toast--info {
+  background-color: #3b82f6 !important;
+}
+
+.Vue-Toastification__progress-bar {
+  background: rgba(255, 255, 255, 0.7);
+}

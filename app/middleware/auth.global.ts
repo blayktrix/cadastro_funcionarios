@@ -1,6 +1,6 @@
 export default defineNuxtRouteMiddleware(async (to) => {
   // Rotas públicas que não precisam de autenticação
-  const publicRoutes = ['/login', '/novocadastro']
+  const publicRoutes = ['/login']
   
   // Verifica se a rota atual é pública
   const isPublicRoute = publicRoutes.includes(to.path)

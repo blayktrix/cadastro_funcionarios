@@ -1,5 +1,14 @@
 <template>
   <div class="w-full">
+    <!-- Modal de Confirmação -->
+    <ModalConfirmacao
+      :is-open="modalAberto"
+      titulo="Deletar Funcionário"
+      :mensagem="`Tem certeza que deseja deletar ${funcionarioParaDeletar?.nome}? Esta ação não pode ser desfeita.`"
+      texto-botao-confirmar="Deletar"
+      @fechar="fecharModal"
+      @confirmar="confirmarDelecao"
+    />
     <!-- Loading State -->
     <div v-if="loading" class="flex justify-center items-center py-12">
       <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
@@ -35,6 +44,7 @@
                 <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Nome</th>
                 <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Cargo</th>
                 <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Email</th>
+                <th class="px-6 py-4 text-center text-sm font-semibold text-gray-300">Ações</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-secondary-800/50">
@@ -46,6 +56,28 @@
                 <td class="px-6 py-4 text-white">{{ funcionario.nome }}</td>
                 <td class="px-6 py-4 text-gray-300">{{ funcionario.cargo }}</td>
                 <td class="px-6 py-4 text-gray-400">{{ funcionario.email }}</td>
+                <td class="px-6 py-4 text-center">
+                  <div class="flex items-center justify-center gap-2">
+                    <NuxtLink 
+                      :to="`/funcionario/${funcionario.id}`"
+                      class="inline-flex items-center gap-2 px-4 py-2 bg-primary-500/10 hover:bg-primary-500/20 text-primary-400 rounded-lg transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                      </svg>
+                      Editar
+                    </NuxtLink>
+                    <button
+                      @click="abrirModalDeletar(funcionario)"
+                      class="inline-flex items-center gap-2 px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                      Deletar
+                    </button>
+                  </div>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -72,6 +104,26 @@
               <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Email</p>
               <p class="text-gray-400 text-sm break-all">{{ funcionario.email }}</p>
             </div>
+            <div class="pt-2 border-t border-secondary-800/50 flex gap-2">
+              <NuxtLink 
+                :to="`/funcionario/${funcionario.id}`"
+                class="flex items-center justify-center gap-2 flex-1 px-4 py-2 bg-primary-500/10 hover:bg-primary-500/20 text-primary-400 rounded-lg transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                Editar
+              </NuxtLink>
+              <button
+                @click="abrirModalDeletar(funcionario)"
+                class="flex items-center justify-center gap-2 flex-1 px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+                Deletar
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -80,7 +132,36 @@
 </template>
 
 <script setup lang="ts">
-const { funcionarios, loading, error, buscarFuncionarios } = useFuncionario()
+import type { Funcionario } from '../../types/funcionario'
+
+const { funcionarios, loading, error, buscarFuncionarios, deletarFuncionario } = useFuncionario()
+const toast = useToast()
+
+const modalAberto = ref(false)
+const funcionarioParaDeletar = ref<Funcionario | null>(null)
+
+const abrirModalDeletar = (funcionario: Funcionario) => {
+  funcionarioParaDeletar.value = funcionario
+  modalAberto.value = true
+}
+
+const fecharModal = () => {
+  modalAberto.value = false
+  funcionarioParaDeletar.value = null
+}
+
+const confirmarDelecao = async () => {
+  if (!funcionarioParaDeletar.value) return
+
+  const result = await deletarFuncionario(funcionarioParaDeletar.value.id)
+
+  if (result.success) {
+    toast.success('Funcionário deletado com sucesso!')
+    fecharModal()
+  } else {
+    toast.error(result.error || 'Erro ao deletar funcionário')
+  }
+}
 
 onMounted(() => {
   buscarFuncionarios()

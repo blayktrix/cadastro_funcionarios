@@ -15,14 +15,8 @@
           <NuxtLink to="/" class="px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all duration-200 font-medium">
             Home
           </NuxtLink>
-          <NuxtLink to="#features" class="px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all duration-200 font-medium">
-            Recursos
-          </NuxtLink>
-          <NuxtLink to="#" class="px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all duration-200 font-medium">
-            Sobre
-          </NuxtLink>
-          <NuxtLink to="#" class="px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all duration-200 font-medium">
-            Contato
+          <NuxtLink to="/novocadastro" class="px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all duration-200 font-medium">
+            Novo Cadastro
           </NuxtLink>
         </nav>
 
@@ -72,9 +66,7 @@
         <div v-if="open" class="md:hidden py-4 border-t border-secondary-800/50">
           <div class="flex flex-col space-y-1">
             <NuxtLink @click="open = false" to="/" class="px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all">Home</NuxtLink>
-            <NuxtLink @click="open = false" to="#features" class="px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all">Recursos</NuxtLink>
-            <NuxtLink @click="open = false" to="#" class="px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all">Sobre</NuxtLink>
-            <NuxtLink @click="open = false" to="#" class="px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all">Contato</NuxtLink>
+            <NuxtLink @click="open = false" to="/novocadastro" class="px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-secondary-800/50 transition-all">Novo Cadastro</NuxtLink>
             
             <!-- Mobile Auth Actions -->
             <div v-if="isAuthenticated" class="pt-2 border-t border-secondary-800/50 mt-2">
